@@ -14,16 +14,16 @@
    limitations under the License.
 -->
 <script setup lang="ts">
-import type { Component } from 'vue';
+import type { Component } from 'vue'
 interface Link {
-  icon: Component;
-  name: string;
-  href: string;
+  icon: Component
+  name: string
+  href: string
 }
 const props = defineProps<{
-  title: Component;
-  links: Link[];
-}>();
+  title: Component
+  links: Link[]
+}>()
 </script>
 <template>
   <nav

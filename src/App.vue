@@ -14,19 +14,18 @@
    limitations under the License.
 -->
 <script setup lang="ts">
-import { ref } from 'vue';
-import Header from '@/components/Header.vue';
-import Navbar from '@/components/Navbar.vue';
-import NavbarTitle from '@/components/NavbarTitle.vue';
+import { ref } from 'vue'
+import PageHeader from '@/components/PageHeader.vue'
+import Navbar from '@/components/Navbar.vue'
+import NavbarTitle from '@/components/NavbarTitle.vue'
 
-const title = ref('ScriptForge | 我的个人主页');
-const isShow = ref(false);
-const navbarLinks = [
-];
+const title = ref('ScriptForge | 我的个人主页')
+const isShow = ref(false)
+const navbarLinks = []
 </script>
 <template>
   <header class="sticky top-0 z-50">
-    <Header :title="title" :isShow="isShow" />
+    <PageHeader :title="title" :isShow="isShow" />
     <Navbar :title="NavbarTitle" :links="navbarLinks" />
   </header>
 </template>
