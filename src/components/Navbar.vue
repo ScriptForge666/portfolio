@@ -27,7 +27,7 @@ const props = defineProps<{
 </script>
 <template>
   <nav
-    class="sticky top-0 z-50 flex min-h-[60px] items-center justify-between border-b border-border px-6 py-4"
+    class="sticky top-0 z-50 flex min-h-15 items-center justify-between border-b border-border px-6 py-4"
   >
     <component :is="props.title" />
 
