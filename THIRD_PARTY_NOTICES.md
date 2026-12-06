@@ -20,30 +20,30 @@ This file records third-party software and resources used by this project, toget
 
 ## Dependencies
 
-| Component | Version | Source | License |
-| --- | --- | --- | --- |
-| Vue.js | See `pnpm-lock.yaml` | [github.com/vuejs/core](https://github.com/vuejs/core) | [MIT](licenses/VUE_LICENSE.txt) |
-| Vite | See `pnpm-lock.yaml` | [github.com/vitejs/vite](https://github.com/vitejs/vite) | [MIT](licenses/VITE_LICENSE.txt) |
-| Tailwind CSS | See `pnpm-lock.yaml` | [github.com/tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | [MIT](licenses/TAILWIND_LICENSE.txt) |
-| `@lucide/vue` | See `pnpm-lock.yaml` | [github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide) | [ISC and MIT (Feather-derived icons)](licenses/LUCIDE_LICENSE.txt) |
+| Component     | Version              | Source                                                                             | License                                                            |
+| ------------- | -------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Vue.js        | See `pnpm-lock.yaml` | [github.com/vuejs/core](https://github.com/vuejs/core)                             | [MIT](licenses/VUE_LICENSE.txt)                                    |
+| Vite          | See `pnpm-lock.yaml` | [github.com/vitejs/vite](https://github.com/vitejs/vite)                           | [MIT](licenses/VITE_LICENSE.txt)                                   |
+| Tailwind CSS  | See `pnpm-lock.yaml` | [github.com/tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | [MIT](licenses/TAILWIND_LICENSE.txt)                               |
+| `@lucide/vue` | See `pnpm-lock.yaml` | [github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide)           | [ISC and MIT (Feather-derived icons)](licenses/LUCIDE_LICENSE.txt) |
 
 ## Development Tools
 
 The following tools are used during development or build processes. They may not be included in the distributed runtime.
 
-| Component | Version | Source | License |
-| --- | --- | --- | --- |
-| shadcn-vue | See project configuration | [github.com/unovue/shadcn-vue](https://github.com/unovue/shadcn-vue) | [MIT](licenses/SHADCN_VUE_LICENSE.txt) |
-| TypeScript | See `pnpm-lock.yaml` | [github.com/microsoft/TypeScript](https://github.com/microsoft/TypeScript) | [Apache License 2.0](licenses/TYPESCRIPT_LICENSE.txt) |
-| ESLint | See `pnpm-lock.yaml` | [github.com/eslint/eslint](https://github.com/eslint/eslint) | [MIT](licenses/ESLINT_LICENSE.txt) |
-| Prettier | See `pnpm-lock.yaml` | [github.com/prettier/prettier](https://github.com/prettier/prettier) | [MIT](licenses/PRETTIER_LICENSE.txt) |
+| Component  | Version                   | Source                                                                     | License                                               |
+| ---------- | ------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| shadcn-vue | See project configuration | [github.com/unovue/shadcn-vue](https://github.com/unovue/shadcn-vue)       | [MIT](licenses/SHADCN_VUE_LICENSE.txt)                |
+| TypeScript | See `pnpm-lock.yaml`      | [github.com/microsoft/TypeScript](https://github.com/microsoft/TypeScript) | [Apache License 2.0](licenses/TYPESCRIPT_LICENSE.txt) |
+| ESLint     | See `pnpm-lock.yaml`      | [github.com/eslint/eslint](https://github.com/eslint/eslint)               | [MIT](licenses/ESLINT_LICENSE.txt)                    |
+| Prettier   | See `pnpm-lock.yaml`      | [github.com/prettier/prettier](https://github.com/prettier/prettier)       | [MIT](licenses/PRETTIER_LICENSE.txt)                  |
 
 ## Referenced Projects
 
 Parts of the wording in this file originate from the project below. Its copyright notice and license text are provided in the linked file.
 
-| Project | Source | Referenced From | License |
-| --- | --- | --- | --- |
+| Project          | Source                                                                                     | Referenced From                                                                                              | License                                      |
+| ---------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
 | Deepseek Harness | [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | [THIRD_PARTY_NOTICES.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md) | [MIT](licenses/DEEPSEEK_HARNESS_LICENSE.txt) |
 
 ---
@@ -60,28 +60,28 @@ Parts of the wording in this file originate from the project below. Its copyrigh
 
 ## 依赖项
 
-| 组件 | 版本 | 来源 | 许可证 |
-| --- | --- | --- | --- |
-| Vue.js | 见 `pnpm-lock.yaml` | [github.com/vuejs/core](https://github.com/vuejs/core) | [MIT](licenses/VUE_LICENSE.txt) |
-| Vite | 见 `pnpm-lock.yaml` | [github.com/vitejs/vite](https://github.com/vitejs/vite) | [MIT](licenses/VITE_LICENSE.txt) |
-| Tailwind CSS | 见 `pnpm-lock.yaml` | [github.com/tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | [MIT](licenses/TAILWIND_LICENSE.txt) |
-| `@lucide/vue` | 见 `pnpm-lock.yaml` | [github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide) | [ISC 和 MIT（源自 Feather 的图标）](licenses/LUCIDE_LICENSE.txt) |
+| 组件          | 版本                | 来源                                                                               | 许可证                                                           |
+| ------------- | ------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Vue.js        | 见 `pnpm-lock.yaml` | [github.com/vuejs/core](https://github.com/vuejs/core)                             | [MIT](licenses/VUE_LICENSE.txt)                                  |
+| Vite          | 见 `pnpm-lock.yaml` | [github.com/vitejs/vite](https://github.com/vitejs/vite)                           | [MIT](licenses/VITE_LICENSE.txt)                                 |
+| Tailwind CSS  | 见 `pnpm-lock.yaml` | [github.com/tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | [MIT](licenses/TAILWIND_LICENSE.txt)                             |
+| `@lucide/vue` | 见 `pnpm-lock.yaml` | [github.com/lucide-icons/lucide](https://github.com/lucide-icons/lucide)           | [ISC 和 MIT（源自 Feather 的图标）](licenses/LUCIDE_LICENSE.txt) |
 
 ## 开发工具
 
 以下工具用于开发或构建过程，通常不会作为运行时依赖随项目分发。
 
-| 组件 | 版本 | 来源 | 许可证 |
-| --- | --- | --- | --- |
-| shadcn-vue | 见项目配置 | [github.com/unovue/shadcn-vue](https://github.com/unovue/shadcn-vue) | [MIT](licenses/SHADCN_VUE_LICENSE.txt) |
+| 组件       | 版本                | 来源                                                                       | 许可证                                                |
+| ---------- | ------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| shadcn-vue | 见项目配置          | [github.com/unovue/shadcn-vue](https://github.com/unovue/shadcn-vue)       | [MIT](licenses/SHADCN_VUE_LICENSE.txt)                |
 | TypeScript | 见 `pnpm-lock.yaml` | [github.com/microsoft/TypeScript](https://github.com/microsoft/TypeScript) | [Apache License 2.0](licenses/TYPESCRIPT_LICENSE.txt) |
-| ESLint | 见 `pnpm-lock.yaml` | [github.com/eslint/eslint](https://github.com/eslint/eslint) | [MIT](licenses/ESLINT_LICENSE.txt) |
-| Prettier | 见 `pnpm-lock.yaml` | [github.com/prettier/prettier](https://github.com/prettier/prettier) | [MIT](licenses/PRETTIER_LICENSE.txt) |
+| ESLint     | 见 `pnpm-lock.yaml` | [github.com/eslint/eslint](https://github.com/eslint/eslint)               | [MIT](licenses/ESLINT_LICENSE.txt)                    |
+| Prettier   | 见 `pnpm-lock.yaml` | [github.com/prettier/prettier](https://github.com/prettier/prettier)       | [MIT](licenses/PRETTIER_LICENSE.txt)                  |
 
 ## 参考项目
 
 本文件的部分文字来源于下列项目。其版权声明和许可证文本见所链接的文件。
 
-| 项目 | 来源 | 参考内容 | 许可证 |
-| --- | --- | --- | --- |
+| 项目             | 来源                                                                                       | 参考内容                                                                                                     | 许可证                                       |
+| ---------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
 | Deepseek Harness | [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | [THIRD_PARTY_NOTICES.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md) | [MIT](licenses/DEEPSEEK_HARNESS_LICENSE.txt) |
