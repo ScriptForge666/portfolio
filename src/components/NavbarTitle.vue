@@ -4,6 +4,6 @@ import { CodeXml } from '@lucide/vue'
 <template>
   <div class="flex items-center gap-2">
     <CodeXml :size="30" class="text-blue-600" />
-    <img src="/ScriptForge.png" alt="ScriptForge" class="h-15 w-auto object-contain" />
+    <span class="text-xl font-bold tracking-tight text-blue-600">ScriptForge</span>
   </div>
 </template>

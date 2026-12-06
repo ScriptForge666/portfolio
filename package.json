@@ -16,6 +16,7 @@
     "generate-third-party-notices": "ts-node script/generate-third-party-notices.ts"
   },
   "dependencies": {
+    "@iconify/vue": "^5.0.6",
     "@lucide/vue": "^1.87.0",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
