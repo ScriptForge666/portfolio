@@ -14,7 +14,7 @@
 >
 > The copyright notice and full license text of Deepseek Harness are provided in the file linked in the ["Referenced Projects"](#referenced-projects) section below.
 
-This project is licensed under the [Apache License 2.0](LICENSE). It uses third-party software and resources listed below. Each component remains subject to its respective license. Nothing in this file changes those license terms.
+This project is licensed under the [Apache License 2.0](LICENSE.txt). It uses third-party software and resources listed below. Each component remains subject to its respective license. Nothing in this file changes those license terms.
 
 This file records third-party software and resources used by this project, together with their respective license information. It is maintained manually and should be updated whenever dependencies are added, removed, upgraded, or otherwise changed.
 
@@ -54,7 +54,7 @@ Parts of the wording in this file originate from the project below. Its copyrigh
 >
 > Deepseek Harness 的版权声明和许可证全文见下方[“参考项目”](#参考项目)一节所链接的文件。
 
-本项目以 [Apache License 2.0](LICENSE) 授权。本项目使用了下列第三方软件及资源。各组件仍适用其各自的许可证，本文件不改变这些许可证条款。
+本项目以 [Apache License 2.0](LICENSE.txt) 授权。本项目使用了下列第三方软件及资源。各组件仍适用其各自的许可证，本文件不改变这些许可证条款。
 
 本文件列出了本项目使用的第三方软件及资源，以及相应的许可证信息。本文件由人工维护；新增、移除、升级或以其他方式变更依赖项时，应同步更新本文件。
 
