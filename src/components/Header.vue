@@ -16,8 +16,8 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue';
 const props = defineProps<{
-    title: string
-    isShow: boolean
+    title: string;
+    isShow: boolean;
 }>();
 
 watchEffect(() => {
