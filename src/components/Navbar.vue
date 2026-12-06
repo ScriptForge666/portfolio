@@ -13,3 +13,34 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
+<script setup lang="ts">
+import type { Component } from 'vue';
+interface Link {
+  icon: Component;
+  name: string;
+  href: string;
+}
+const props = defineProps<{
+  title: Component;
+  links: Link[];
+}>();
+</script>
+<template>
+  <nav
+    class="sticky top-0 z-50 flex min-h-[60px] items-center justify-between border-b border-border px-6 py-4"
+  >
+    <component :is="props.title" />
+
+    <div class="flex items-center gap-4">
+      <a
+        v-for="link in props.links"
+        :key="link.href"
+        :href="link.href"
+        class="flex items-center gap-2"
+      >
+        <component :is="link.icon" />
+        <span>{{ link.name }}</span>
+      </a>
+    </div>
+  </nav>
+</template>
