@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import PageHeader from '@/components/PageHeader.vue'
-import Navbar from '@/components/Navbar.vue'
+import NavbarHeader from '@/components/NavbarHeader.vue'
 import NavbarTitle from '@/components/NavbarTitle.vue'
 
 const title = ref('ScriptForge | 我的个人主页')
@@ -24,8 +24,11 @@ const isShow = ref(false)
 const navbarLinks = []
 </script>
 <template>
-  <header class="sticky top-0 z-50">
-    <PageHeader :title="title" :isShow="isShow" />
-    <Navbar :title="NavbarTitle" :links="navbarLinks" />
-  </header>
+  <PageHeader :title="title" :isShow="isShow" />
+  <NavbarHeader>
+    <template v-slot:left>
+      <NavbarTitle />
+    </template>
+    <template v-slot:right></template>
+  </NavbarHeader>
 </template>
