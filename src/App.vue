@@ -17,7 +17,8 @@
 import { ref } from 'vue'
 import PageHeader from '@/components/PageHeader.vue'
 import NavbarHeader from '@/components/NavbarHeader.vue'
-import NavbarTitle from '@/components/NavbarTitle.vue'
+import NavbarLeft from '@/components/NavbarLeft.vue'
+import NavbarRight from '@/components/NavbarRight.vue'
 
 const title = ref('ScriptForge | 我的个人主页')
 const isShow = ref(false)
@@ -26,9 +27,7 @@ const navbarLinks = []
 <template>
   <PageHeader :title="title" :isShow="isShow" />
   <NavbarHeader>
-    <template v-slot:left>
-      <NavbarTitle />
-    </template>
-    <template v-slot:right></template>
+    <template #left> <NavbarLeft /> </template>
+    <template #right> <NavbarRight /> </template>
   </NavbarHeader>
 </template>
