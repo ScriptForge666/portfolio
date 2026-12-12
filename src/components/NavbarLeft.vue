@@ -18,6 +18,8 @@ import NavbarTitle from '@/components/NavbarTitle.vue'
 import NavbarLinks from '@/components/NavbarLinks.vue'
 </script>
 <template>
-  <NavbarTitle />
-  <NavbarLinks />
+  <div class="flex min-w-0 flex-1 items-center gap-6">
+    <NavbarTitle />
+    <NavbarLinks />
+  </div>
 </template>

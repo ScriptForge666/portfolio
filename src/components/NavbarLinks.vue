@@ -6,40 +6,165 @@
    You may obtain a copy of the License at
 
        http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
 -->
 <script setup lang="ts">
-import type { Component } from 'vue'
-import { Boxes, Layers, Send, User } from '@lucide/vue'
+import { NavbarLinks } from '@/components/navbar.data'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import { Menu } from '@lucide/vue'
 
-interface NavbarLink {
-  label: string
-  href: string
-  icon: Component
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+
+type LayoutMode = 'full' | 'icons' | 'dropdown'
+
+const container = ref<HTMLElement | null>(null)
+const fullMeasure = ref<HTMLElement | null>(null)
+const iconMeasure = ref<HTMLElement | null>(null)
+
+const mode = ref<LayoutMode>('dropdown')
+
+let observer: ResizeObserver | undefined
+
+function measure() {
+  const element = container.value
+  const full = fullMeasure.value
+  const icons = iconMeasure.value
+
+  if (!element || !full || !icons) return
+
+  // 容器实际可用宽度
+  const availableWidth = element.clientWidth
+
+  // 两种布局所需要的实际宽度
+  const fullWidth = full.getBoundingClientRect().width
+  const iconWidth = icons.getBoundingClientRect().width
+
+  // 根据实际空间选择布局
+  if (fullWidth <= availableWidth) {
+    mode.value = 'full'
+  } else if (iconWidth <= availableWidth) {
+    mode.value = 'icons'
+  } else {
+    mode.value = 'dropdown'
+  }
 }
 
-const links: NavbarLink[] = [
-  { label: '关于我', href: '#about', icon: User },
-  { label: '核心项目', href: '#projects', icon: Boxes },
-  { label: '技术栈', href: '#skills', icon: Layers },
-  { label: '联系方式', href: '#contact', icon: Send },
-]
+onMounted(async () => {
+  await nextTick()
+
+  measure()
+
+  observer = new ResizeObserver(() => {
+    measure()
+  })
+
+  if (container.value) {
+    observer.observe(container.value)
+  }
+
+  // 同时监听测量列表尺寸变化，例如字体加载
+  if (fullMeasure.value) {
+    observer.observe(fullMeasure.value)
+  }
+
+  if (iconMeasure.value) {
+    observer.observe(iconMeasure.value)
+  }
+})
+
+onUnmounted(() => {
+  observer?.disconnect()
+})
 </script>
+
 <template>
-  <ul class="flex items-center gap-1 overflow-x-auto">
-    <li v-for="link in links" :key="link.href">
-      <a
-        :href="link.href"
-        class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
-      >
-        <component :is="link.icon" :size="16" />
-        <span class="hidden sm:inline">{{ link.label }}</span>
-      </a>
-    </li>
-  </ul>
+  <div ref="container" class="relative min-w-0 flex-1">
+    <!-- 隐藏的测量列表：完整导航 -->
+    <ul
+      ref="fullMeasure"
+      aria-hidden="true"
+      class="pointer-events-none invisible absolute left-0 top-0 flex w-max items-center gap-1"
+    >
+      <li v-for="link in NavbarLinks" :key="link.id">
+        <span
+          class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap"
+        >
+          <component :is="link.icon" :size="16" />
+          {{ link.label }}
+        </span>
+      </li>
+    </ul>
+
+    <!-- 隐藏的测量列表：仅图标 -->
+    <ul
+      ref="iconMeasure"
+      aria-hidden="true"
+      class="pointer-events-none invisible absolute left-0 top-0 flex w-max items-center gap-1"
+    >
+      <li v-for="link in NavbarLinks" :key="link.id">
+        <span
+          class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap"
+        >
+          <component :is="link.icon" :size="16" />
+        </span>
+      </li>
+    </ul>
+
+    <!-- 完整导航 -->
+    <ul v-if="mode === 'full'" class="flex items-center gap-1">
+      <li v-for="link in NavbarLinks" :key="link.id">
+        <a
+          :href="link.href"
+          class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          <component :is="link.icon" :size="16" />
+          <span>{{ link.label }}</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- 仅图标导航 -->
+    <ul v-else-if="mode === 'icons'" class="flex items-center gap-1">
+      <li v-for="link in NavbarLinks" :key="link.id">
+        <a
+          :href="link.href"
+          class="group relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          <component :is="link.icon" :size="16" />
+
+          <!-- 鼠标悬停显示 Label -->
+          <span
+            class="pointer-events-none absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 rounded-md bg-popover px-2.5 py-1.5 text-xs text-popover-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+          >
+            {{ link.label }}
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- 折叠菜单 -->
+    <DropdownMenu v-else>
+      <DropdownMenuTrigger as-child>
+        <button
+          class="flex items-center justify-center rounded-lg p-2 text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
+          aria-label="打开导航菜单"
+        >
+          <Menu :size="20" />
+        </button>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent align="start" class="w-48">
+        <DropdownMenuItem v-for="link in NavbarLinks" :key="link.id" as-child>
+          <a :href="link.href" class="flex items-center gap-2">
+            <component :is="link.icon" :size="16" />
+            <span>{{ link.label }}</span>
+          </a>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </div>
 </template>
