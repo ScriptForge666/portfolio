@@ -22,7 +22,6 @@ import NavbarRight from '@/components/NavbarRight.vue'
 
 const title = ref('ScriptForge | 我的个人主页')
 const isShow = ref(false)
-const navbarLinks = []
 </script>
 <template>
   <PageHeader :title="title" :isShow="isShow" />

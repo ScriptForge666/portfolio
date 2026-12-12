@@ -14,10 +14,10 @@
    limitations under the License.
 -->
 <script setup lang="ts">
-import NarbarTitle from '@/components/NavbarTitle.vue'
+import NavbarTitle from '@/components/NavbarTitle.vue'
 import NavbarLinks from '@/components/NavbarLinks.vue'
 </script>
 <template>
-  <NarbarTitle />
+  <NavbarTitle />
   <NavbarLinks />
 </template>
