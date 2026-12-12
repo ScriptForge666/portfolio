@@ -18,10 +18,11 @@
   <nav
     class="sticky top-0 z-50 flex min-h-15 items-center justify-between border-b border-border px-6 py-4"
   >
-    <div class="flex min-w-0 items-center gap-6">
+    <div class="flex min-w-0 flex-1 items-center gap-6">
       <slot name="left"></slot>
     </div>
-    <div class="flex items-center gap-2">
+
+    <div class="flex shrink-0 items-center gap-2">
       <slot name="right"></slot>
     </div>
   </nav>
