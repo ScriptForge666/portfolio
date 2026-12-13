@@ -19,6 +19,8 @@ import PageHeader from '@/components/PageHeader.vue'
 import NavbarHeader from '@/components/NavbarHeader.vue'
 import NavbarLeft from '@/components/NavbarLeft.vue'
 import NavbarRight from '@/components/NavbarRight.vue'
+import BackToTop from '@/components/BackToTop.vue'
+import PageFooter from '@/components/PageFooter.vue'
 
 const title = ref('ScriptForge | 我的个人主页')
 const isShow = ref(false)
@@ -29,4 +31,6 @@ const isShow = ref(false)
     <template #left> <NavbarLeft /> </template>
     <template #right> <NavbarRight /> </template>
   </NavbarHeader>
+  <BackToTop />
+  <PageFooter />
 </template>
