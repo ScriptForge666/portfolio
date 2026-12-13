@@ -23,7 +23,7 @@ const visible = ref(false)
 let scroller: Element | null = null
 
 function limit() {
-  return props.threshold ?? 0
+  return props.threshold ?? window.innerHeight * 0.3
 }
 
 function onScroll(e: Event) {
