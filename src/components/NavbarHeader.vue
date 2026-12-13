@@ -16,7 +16,7 @@
 <script setup lang="ts"></script>
 <template>
   <nav
-    class="sticky top-0 z-50 flex min-h-15 items-center justify-between border-b border-border px-6 py-4"
+    class="sticky top-0 z-50 flex min-h-15 items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/60"
   >
     <div class="flex min-w-0 flex-1 items-center gap-6">
       <slot name="left"></slot>
