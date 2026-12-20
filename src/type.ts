@@ -13,4 +13,7 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 */
+import zhCN from './zh-CN.json'
 export type Lang = 'en' | 'zh-CN'
+
+export type LangData = typeof zhCN
