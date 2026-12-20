@@ -1,4 +1,4 @@
-<!--
+/*
    Copyright 2026 Scriptforge
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,18 +12,20 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
--->
-<script setup lang="ts"></script>
-<template>
-  <nav
-    class="sticky top-0 z-50 flex min-h-15 items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/60"
-  >
-    <div class="flex min-w-0 flex-1 items-center gap-6">
-      <slot name="left"></slot>
-    </div>
+*/
+import type { Component } from 'vue'
+import { Boxes, Layers, Send, User } from '@lucide/vue'
 
-    <div class="flex shrink-0 items-center gap-2">
-      <slot name="right"></slot>
-    </div>
-  </nav>
-</template>
+interface NavbarLink {
+  id: number
+  label: string
+  href: string
+  icon: Component
+}
+
+export const NavbarLinks: NavbarLink[] = [
+  { id: 1, label: '{about}', href: '#about', icon: User },
+  { id: 2, label: '{projects}', href: '#projects', icon: Boxes },
+  { id: 3, label: '{skills}', href: '#skills', icon: Layers },
+  { id: 4, label: '{contact}', href: '#contact', icon: Send },
+]

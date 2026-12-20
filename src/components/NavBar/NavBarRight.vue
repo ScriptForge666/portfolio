@@ -19,6 +19,10 @@ import { Moon, Sun } from '@lucide/vue'
 import { Icon } from '@iconify/vue'
 import { Button } from '@/components/ui/button'
 
+const props = defineProps<{
+  langData: object
+}>()
+
 const isDark = ref(document.documentElement.classList.contains('dark'))
 
 function toggleTheme() {

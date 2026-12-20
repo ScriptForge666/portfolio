@@ -14,25 +14,26 @@
    limitations under the License.
 -->
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watchEffect } from 'vue'
 import PageHeader from '@/components/PageHeader.vue'
-import NavbarHeader from '@/components/NavbarHeader.vue'
-import NavbarLeft from '@/components/NavbarLeft.vue'
-import NavbarRight from '@/components/NavbarRight.vue'
+import NavBar from './components/NavBar/NavBar.vue'
 import MainContent from '@/components/MainContent.vue'
 import BackToTop from '@/components/BackToTop.vue'
 import PageFooter from '@/components/PageFooter.vue'
+import type { Lang } from './type.ts'
 
-const title = ref('ScriptForge | 我的个人主页')
 const isShow = ref(false)
+const lang = ref<Lang>('zh-CN')
+
+const langData = ref<object>({})
+watchEffect(async () => {
+  langData.value = await import(`./lang/${lang.value}.json`)
+})
 </script>
 <template>
-  <PageHeader :title="title" :isShow="isShow" />
-  <NavbarHeader>
-    <template #left> <NavbarLeft /> </template>
-    <template #right> <NavbarRight /> </template>
-  </NavbarHeader>
-  <MainContent />
+  <PageHeader :title="langData?.title ?? 'Loading...'" :isShow="isShow" />
+  <NavBar :langData="langData" />
+  <MainContent :langData="langData" />
   <BackToTop />
-  <PageFooter />
+  <PageFooter :langData="langData" />
 </template>

@@ -2,6 +2,10 @@
 import AboutSection from '@/components/AboutSection.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 
+const props = defineProps<{
+  langData: object
+}>()
+
 const projects = [
   {
     title: '项目一',

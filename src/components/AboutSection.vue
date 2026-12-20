@@ -16,8 +16,8 @@ import { ArrowRight, Mail } from '@lucide/vue'
         <p class="text-lg text-muted-foreground">把脚本锻造成工具。</p>
 
         <p class="leading-relaxed">
-          一名热爱底层与工具开发的【身份】。我用 Rust、C++ 写性能敏感的东西， 用 Python 做自动化，用
-          Vue 把想法做成能点开的页面。
+          一名热爱底层与工具开发的中学生。我用 C++ 写性能敏感的东西， 用 Python & Typescript &
+          Powershell 做自动化，用 Vue 把想法做成能点开的页面。
         </p>
 
         <div class="flex justify-center gap-3 pt-2 md:justify-start">
