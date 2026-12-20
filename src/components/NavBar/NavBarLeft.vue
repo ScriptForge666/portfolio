@@ -14,12 +14,16 @@
    limitations under the License.
 -->
 <script setup lang="ts">
-import NavbarTitle from '@/components/NavbarTitle.vue'
-import NavbarLinks from '@/components/NavbarLinks.vue'
+import NavBarTitle from './NavBarTitle.vue'
+import NavBarLinks from './NavBarLinks.vue'
+
+const props = defineProps<{
+  langData: object
+}>()
 </script>
 <template>
   <div class="flex min-w-0 flex-1 items-center gap-6">
-    <NavbarTitle />
-    <NavbarLinks />
+    <NavBarTitle />
+    <NavBarLinks />
   </div>
 </template>

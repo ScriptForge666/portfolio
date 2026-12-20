@@ -8,16 +8,15 @@
        http://www.apache.org/licenses/LICENSE-2.0
 -->
 <script setup lang="ts">
-import { NavbarLinks } from '@/components/navbar.data'
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { Menu } from '@lucide/vue'
-
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { NavbarLinks } from './navbar.data.ts'
 
 type LayoutMode = 'full' | 'icons' | 'dropdown'
 
