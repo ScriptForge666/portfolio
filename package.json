@@ -13,7 +13,8 @@
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
-    "generate-third-party-notices": "ts-node script/generate-third-party-notices.ts"
+    "generate-third-party-notices": "ts-node script/generate-third-party-notices.ts",
+    "release": "ts-node script/release.ts"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.6",
