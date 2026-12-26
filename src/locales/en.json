@@ -1,7 +1,7 @@
 {
   "meta": {
     "languageName": "English",
-    "title": "ScriptForge {'|'} My Portfolio"
+    "title": "ScriptForge666 {'|'} My Portfolio"
   },
   "nav": {
     "about": "About Me",
@@ -27,5 +27,6 @@
   "projects": {
     "loading": "Loading projects…",
     "error": "Failed to load. View on GitHub"
-  }
+  },
+  "backToTop": "Back to top"
 }
