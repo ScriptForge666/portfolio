@@ -20,6 +20,16 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loading...</title>
+    <script>
+      const saved = document.cookie
+        .split('; ')
+        .find((c) => c.startsWith('theme='))
+        ?.slice(6)
+      const dark = saved
+        ? saved === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.classList.toggle('dark', dark)
+    </script>
   </head>
   <body>
     <div id="app"></div>

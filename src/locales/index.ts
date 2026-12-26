@@ -14,14 +14,17 @@
    limitations under the License.
 */
 import { createI18n } from 'vue-i18n'
+import { getCookie } from '@/lib/cookie'
 import zhCN from './zh-CN.json'
 import en from './en.json'
 
 export type LangData = typeof zhCN
 
+const detected = navigator.language.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en'
+
 export const i18n = createI18n({
   legacy: false,
-  locale: 'zh-CN',
+  locale: getCookie('lang') || detected,
   fallbackLocale: 'en',
   messages: {
     'zh-CN': zhCN,
