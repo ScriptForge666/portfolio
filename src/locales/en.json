@@ -1,8 +1,31 @@
 {
-  "language_name": "简体中文",
-  "title": "ScriptForge | 我的个人主页",
-  "about": "关于我",
-  "projects": "核心项目",
-  "skills": "技术栈",
-  "contact": "联系方式"
+  "meta": {
+    "languageName": "English",
+    "title": "ScriptForge {'|'} My Portfolio"
+  },
+  "nav": {
+    "about": "About Me",
+    "projects": "Projects",
+    "skills": "Tech Stack",
+    "contact": "Contact",
+    "openMenu": "Open navigation menu"
+  },
+  "lang": {
+    "switch": "Switch language"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "slogan": "Forging scripts into tools.",
+    "intro": "A middle school student who loves low-level programming and building tools. I use C++ for performance-critical work, Python, TypeScript and PowerShell for automation, and Vue to turn ideas into pages you can click through.",
+    "viewProjects": "View projects",
+    "contactMe": "Contact me"
+  },
+  "projects": {
+    "loading": "Loading projects…",
+    "error": "Failed to load. View on GitHub"
+  }
 }

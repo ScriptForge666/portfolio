@@ -1,6 +1,24 @@
+<!--
+   Copyright 2026 Scriptforge
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Mail } from '@lucide/vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -11,23 +29,19 @@ import { ArrowRight, Mail } from '@lucide/vue'
 
       <!-- 右：文案 -->
       <div class="space-y-4 text-center md:text-left">
-        <p class="text-sm text-muted-foreground">你好，我是</p>
+        <p class="text-sm text-muted-foreground">{{ t('hero.greeting') }}</p>
         <h1 class="text-4xl font-bold tracking-tight">ScriptForge</h1>
-        <p class="text-lg text-muted-foreground">把脚本锻造成工具。</p>
-
-        <p class="leading-relaxed">
-          一名热爱底层与工具开发的中学生。我用 C++ 写性能敏感的东西， 用 Python & Typescript &
-          Powershell 做自动化，用 Vue 把想法做成能点开的页面。
-        </p>
+        <p class="text-lg text-muted-foreground">{{ t('hero.slogan') }}</p>
+        <p class="leading-relaxed">{{ t('hero.intro') }}</p>
 
         <div class="flex justify-center gap-3 pt-2 md:justify-start">
           <Button as="a" href="#projects">
-            查看项目
+            {{ t('hero.viewProjects') }}
             <ArrowRight class="size-4" />
           </Button>
           <Button as="a" href="#contact" variant="outline">
             <Mail class="size-4" />
-            联系我
+            {{ t('hero.contactMe') }}
           </Button>
         </div>
       </div>

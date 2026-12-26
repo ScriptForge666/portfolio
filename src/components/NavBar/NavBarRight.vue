@@ -15,31 +15,41 @@
 -->
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Moon, Sun } from '@lucide/vue'
+import { useI18n } from 'vue-i18n'
+import { Languages, Moon, Sun } from '@lucide/vue'
 import { Icon } from '@iconify/vue'
 import { Button } from '@/components/ui/button'
+import { setCookie } from '@/lib/cookie'
 
-const props = defineProps<{
-  langData: object
-}>()
+const { t, locale } = useI18n()
 
 const isDark = ref(document.documentElement.classList.contains('dark'))
 
 function toggleTheme() {
   isDark.value = !isDark.value
   document.documentElement.classList.toggle('dark', isDark.value)
+  setCookie('theme', isDark.value ? 'dark' : 'light')
+}
+
+function toggleLang() {
+  locale.value = locale.value === 'zh-CN' ? 'en' : 'zh-CN'
+  setCookie('lang', locale.value)
 }
 </script>
+
 <template>
-  <Button variant="ghost" aria-label="GitHub" as-child>
-    <a href="https://github.com/ScriptForge666">
+  <Button variant="ghost" size="icon" as-child>
+    <a href="https://github.com/ScriptForge666" aria-label="GitHub">
       <Icon icon="simple-icons:github" />
     </a>
+  </Button>
+  <Button variant="ghost" size="icon" :aria-label="t('lang.switch')" @click="toggleLang">
+    <Languages />
   </Button>
   <Button
     variant="ghost"
     size="icon"
-    :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
+    :aria-label="isDark ? t('theme.toLight') : t('theme.toDark')"
     @click="toggleTheme"
   >
     <Sun v-if="isDark" />

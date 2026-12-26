@@ -7,8 +7,18 @@
 
        http://www.apache.org/licenses/LICENSE-2.0
 -->
+<!--
+   Copyright 2026 Scriptforge
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+-->
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Menu } from '@lucide/vue'
 import {
   DropdownMenu,
@@ -16,9 +26,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { NavbarLinks } from './navbar.data.ts'
+import { NavbarLinks } from './navbar.data'
 
 type LayoutMode = 'full' | 'icons' | 'dropdown'
+
+const { t } = useI18n()
 
 const container = ref<HTMLElement | null>(null)
 const fullMeasure = ref<HTMLElement | null>(null)
@@ -61,17 +73,9 @@ onMounted(async () => {
     measure()
   })
 
-  if (container.value) {
-    observer.observe(container.value)
-  }
-
-  // 同时监听测量列表尺寸变化，例如字体加载
-  if (fullMeasure.value) {
-    observer.observe(fullMeasure.value)
-  }
-
-  if (iconMeasure.value) {
-    observer.observe(iconMeasure.value)
+  // 同时监听测量列表尺寸变化，例如字体加载、切换语言
+  for (const el of [container.value, fullMeasure.value, iconMeasure.value]) {
+    if (el) observer.observe(el)
   }
 })
 
@@ -82,36 +86,34 @@ onUnmounted(() => {
 
 <template>
   <div ref="container" class="relative min-w-0 flex-1">
-    <!-- 隐藏的测量列表：完整导航 -->
-    <ul
-      ref="fullMeasure"
+    <!-- 隐藏的测量区域：裁剪掉，避免撑出横向滚动条 -->
+    <div
       aria-hidden="true"
-      class="pointer-events-none invisible absolute left-0 top-0 flex w-max items-center gap-1"
+      class="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden"
     >
-      <li v-for="link in NavbarLinks" :key="link.id">
-        <span
-          class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap"
-        >
-          <component :is="link.icon" :size="16" />
-          {{ link.label }}
-        </span>
-      </li>
-    </ul>
+      <!-- 完整导航 -->
+      <ul ref="fullMeasure" class="flex w-max items-center gap-1">
+        <li v-for="link in NavbarLinks" :key="link.id">
+          <span
+            class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap"
+          >
+            <component :is="link.icon" :size="16" />
+            {{ t(link.label) }}
+          </span>
+        </li>
+      </ul>
 
-    <!-- 隐藏的测量列表：仅图标 -->
-    <ul
-      ref="iconMeasure"
-      aria-hidden="true"
-      class="pointer-events-none invisible absolute left-0 top-0 flex w-max items-center gap-1"
-    >
-      <li v-for="link in NavbarLinks" :key="link.id">
-        <span
-          class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap"
-        >
-          <component :is="link.icon" :size="16" />
-        </span>
-      </li>
-    </ul>
+      <!-- 仅图标 -->
+      <ul ref="iconMeasure" class="flex w-max items-center gap-1">
+        <li v-for="link in NavbarLinks" :key="link.id">
+          <span
+            class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap"
+          >
+            <component :is="link.icon" :size="16" />
+          </span>
+        </li>
+      </ul>
+    </div>
 
     <!-- 完整导航 -->
     <ul v-if="mode === 'full'" class="flex items-center gap-1">
@@ -121,7 +123,7 @@ onUnmounted(() => {
           class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
         >
           <component :is="link.icon" :size="16" />
-          <span>{{ link.label }}</span>
+          <span>{{ t(link.label) }}</span>
         </a>
       </li>
     </ul>
@@ -131,15 +133,16 @@ onUnmounted(() => {
       <li v-for="link in NavbarLinks" :key="link.id">
         <a
           :href="link.href"
+          :aria-label="t(link.label)"
           class="group relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
         >
           <component :is="link.icon" :size="16" />
 
-          <!-- 鼠标悬停显示 Label -->
+          <!-- 悬停或键盘聚焦时显示 Label -->
           <span
-            class="pointer-events-none absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 rounded-md bg-popover px-2.5 py-1.5 text-xs text-popover-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+            class="pointer-events-none absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 rounded-md bg-popover px-2.5 py-1.5 text-xs text-popover-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
           >
-            {{ link.label }}
+            {{ t(link.label) }}
           </span>
         </a>
       </li>
@@ -149,8 +152,9 @@ onUnmounted(() => {
     <DropdownMenu v-else>
       <DropdownMenuTrigger as-child>
         <button
+          type="button"
           class="flex items-center justify-center rounded-lg p-2 text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
-          aria-label="打开导航菜单"
+          :aria-label="t('menu.open')"
         >
           <Menu :size="20" />
         </button>
@@ -160,7 +164,7 @@ onUnmounted(() => {
         <DropdownMenuItem v-for="link in NavbarLinks" :key="link.id" as-child>
           <a :href="link.href" class="flex items-center gap-2">
             <component :is="link.icon" :size="16" />
-            <span>{{ link.label }}</span>
+            <span>{{ t(link.label) }}</span>
           </a>
         </DropdownMenuItem>
       </DropdownMenuContent>

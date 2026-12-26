@@ -13,11 +13,7 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
-<script setup lang="ts">
-const props = defineProps<{
-  langData: object
-}>()
-</script>
+<script setup lang="ts"></script>
 <template>
   <footer class="border-t py-6">
     <div class="container mx-auto px-4 text-center">

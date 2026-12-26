@@ -14,26 +14,22 @@
    limitations under the License.
 -->
 <script setup lang="ts">
-import { ref, watchEffect } from 'vue'
+import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/PageHeader.vue'
 import NavBar from './components/NavBar/NavBar.vue'
 import MainContent from '@/components/MainContent.vue'
 import BackToTop from '@/components/BackToTop.vue'
 import PageFooter from '@/components/PageFooter.vue'
-import type { Lang } from './type.ts'
+
+const { t } = useI18n()
 
 const isShow = ref(false)
-const lang = ref<Lang>('zh-CN')
-
-const langData = ref<object>({})
-watchEffect(async () => {
-  langData.value = await import(`./lang/${lang.value}.json`)
-})
 </script>
 <template>
-  <PageHeader :title="langData?.title ?? 'Loading...'" :isShow="isShow" />
-  <NavBar :langData="langData" />
-  <MainContent :langData="langData" />
+  <PageHeader :title="t('meta.title')" :isShow="isShow" />
+  <NavBar />
+  <MainContent />
   <BackToTop />
-  <PageFooter :langData="langData" />
+  <PageFooter />
 </template>

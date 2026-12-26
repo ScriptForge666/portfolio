@@ -24,8 +24,8 @@ interface NavbarLink {
 }
 
 export const NavbarLinks: NavbarLink[] = [
-  { id: 1, label: '{about}', href: '#about', icon: User },
-  { id: 2, label: '{projects}', href: '#projects', icon: Boxes },
-  { id: 3, label: '{skills}', href: '#skills', icon: Layers },
-  { id: 4, label: '{contact}', href: '#contact', icon: Send },
+  { id: 1, label: 'nav.about', href: '#about', icon: User },
+  { id: 2, label: 'nav.projects', href: '#projects', icon: Boxes },
+  { id: 3, label: 'nav.skills', href: '#skills', icon: Layers },
+  { id: 4, label: 'nav.contact', href: '#contact', icon: Send },
 ]
