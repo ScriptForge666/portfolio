@@ -1,5 +1,5 @@
 <!--
-   Copyright 2026 Scriptforge
+   Copyright 2026 ScriptForge666
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -18,7 +18,7 @@
   <footer class="border-t py-6">
     <div class="container mx-auto px-4 text-center">
       <p class="text-sm text-muted-foreground">
-        &copy; 2026 ScriptForge. Licensed under the Apache 2.0 License.
+        &copy; 2026 ScriptForge666. Licensed under the Apache 2.0 License.
       </p>
     </div>
   </footer>

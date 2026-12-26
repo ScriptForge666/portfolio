@@ -1,5 +1,5 @@
 <!--
-   Copyright 2026 Scriptforge
+   Copyright 2026 ScriptForge666
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -25,12 +25,12 @@ const { t } = useI18n()
   <section id="about" class="mx-auto max-w-5xl px-4 py-16">
     <div class="flex flex-col items-center gap-10 md:flex-row md:gap-16">
       <!-- 左：Logo -->
-      <img src="/ScriptForge.png" alt="ScriptForge" class="w-56 shrink-0 md:w-72" />
+      <img src="/ScriptForge666.png" alt="ScriptForge666" class="w-56 shrink-0 md:w-72" />
 
       <!-- 右：文案 -->
       <div class="space-y-4 text-center md:text-left">
         <p class="text-sm text-muted-foreground">{{ t('hero.greeting') }}</p>
-        <h1 class="text-4xl font-bold tracking-tight">ScriptForge</h1>
+        <h1 class="text-4xl font-bold tracking-tight">ScriptForge666</h1>
         <p class="text-lg text-muted-foreground">{{ t('hero.slogan') }}</p>
         <p class="leading-relaxed">{{ t('hero.intro') }}</p>
 
