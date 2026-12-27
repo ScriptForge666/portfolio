@@ -1,8 +1,12 @@
 {
   "name": "portfolio",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
+    // 这些路径先交给后端处理，其余仍直接返回静态文件
+    "run_worker_first": ["/api/*", "/sitemap.xml"],
   },
 }
