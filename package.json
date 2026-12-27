@@ -27,7 +27,9 @@
     "simple-icons": "^16.40.0",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.42",
-    "vue-i18n": "^11.5.2"
+    "vue-i18n": "^11.5.2",
+    "vue-router": "^5.7.7",
+    "vue-sonner": "^2.1.0"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.5",
