@@ -16,6 +16,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import 'vue-sonner/style.css'
+import { Toaster } from '@/components/ui/sonner'
 import PageHeader from '@/components/PageHeader.vue'
 import NavBar from './components/NavBar/NavBar.vue'
 import MainContent from '@/components/MainContent.vue'
@@ -29,6 +31,7 @@ const isShow = ref(false)
 <template>
   <PageHeader :title="t('meta.title')" :isShow="isShow" />
   <NavBar />
+  <Toaster position="top-center" />
   <MainContent />
   <BackToTop />
   <PageFooter />

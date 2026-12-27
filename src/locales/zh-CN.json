@@ -28,5 +28,21 @@
     "loading": "项目加载中…",
     "error": "加载失败，点此去 GitHub 查看"
   },
+  "skills": {
+    "eyebrow": "工具箱",
+    "description": "围绕底层开发、自动化与现代 Web 构建的技术组合。",
+    "languages": "编程语言",
+    "web": "Web 开发",
+    "tools": "工具与平台"
+  },
+  "contact": {
+    "eyebrow": "保持连接",
+    "description": "欢迎交流技术、项目合作与开源想法，也可以直接在 GitHub 上找到我。",
+    "viewWork": "查看项目",
+    "emailPlaceholder": "scriptforge{'@'}outlook.com",
+    "qqPlaceholder": "QQ：{qq}",
+    "copied": "QQ 号已复制",
+    "copyFailed": "复制失败，请手动复制：{qq}"
+  },
   "backToTop": "返回顶部"
 }

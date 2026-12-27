@@ -16,11 +16,15 @@
 <script setup lang="ts">
 import AboutSection from '@/components/AboutSection.vue'
 import ProjectList from '@/components/ProjectList.vue'
+import SkillsSection from '@/components/SkillsSection.vue'
+import ContactSection from '@/components/ContactSection.vue'
 </script>
 
 <template>
   <main class="container mx-auto p-4">
     <AboutSection />
     <ProjectList />
+    <SkillsSection />
+    <ContactSection />
   </main>
 </template>
