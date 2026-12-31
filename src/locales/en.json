@@ -29,15 +29,11 @@
     "error": "Failed to load. View on GitHub"
   },
   "skills": {
-    "eyebrow": "Toolbox",
-    "description": "A technical toolkit focused on low-level development, automation, and modern web building.",
     "languages": "Languages",
     "web": "Web Development",
     "tools": "Tools & Platforms"
   },
   "contact": {
-    "eyebrow": "Stay Connected",
-    "description": "Open to discussing technology, project collaborations, and open-source ideas. Find me on GitHub.",
     "viewWork": "View Projects",
     "emailPlaceholder": "scriptforge{'@'}outlook.com",
     "qqPlaceholder": "QQ: {qq}",

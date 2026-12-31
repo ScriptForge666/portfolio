@@ -35,34 +35,32 @@ const copyQQ = async () => {
 
 <template>
   <section id="contact" class="mx-auto max-w-5xl px-4 py-16">
-    <div class="rounded-3xl border bg-card px-6 py-10 text-center sm:px-10">
-      <p class="mb-2 text-sm font-medium text-primary">{{ t('contact.eyebrow') }}</p>
+    <div class="mb-8 text-center">
       <h2 class="text-3xl font-bold tracking-tight">{{ t('nav.contact') }}</h2>
-      <p class="mx-auto mt-3 max-w-xl text-muted-foreground">{{ t('contact.description') }}</p>
+    </div>
 
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <Button as="a" href="mailto:scriptforge@outlook.com" variant="outline">
-          <Mail class="size-4" />
-          {{ t('contact.emailPlaceholder') }}
-        </Button>
-        <Button type="button" variant="outline" @click="copyQQ">
-          <MessageCircle class="size-4" />
-          {{ t('contact.qqPlaceholder', { qq: QQ }) }}
-        </Button>
-        <Button as="a" href="https://github.com/ScriptForge666" target="_blank" rel="noreferrer">
-          <Icon icon="simple-icons:github" class="size-4" />
-          GitHub
-        </Button>
-        <Button
-          as="a"
-          href="https://github.com/ScriptForge666?tab=repositories"
-          variant="outline"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {{ t('contact.viewWork') }}
-        </Button>
-      </div>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <Button as="a" href="mailto:scriptforge@outlook.com" variant="outline">
+        <Mail class="size-4" />
+        {{ t('contact.emailPlaceholder') }}
+      </Button>
+      <Button type="button" variant="outline" @click="copyQQ">
+        <MessageCircle class="size-4" />
+        {{ t('contact.qqPlaceholder', { qq: QQ }) }}
+      </Button>
+      <Button as="a" href="https://github.com/ScriptForge666" target="_blank" rel="noreferrer">
+        <Icon icon="simple-icons:github" class="size-4" />
+        GitHub
+      </Button>
+      <Button
+        as="a"
+        href="https://github.com/ScriptForge666?tab=repositories"
+        variant="outline"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {{ t('contact.viewWork') }}
+      </Button>
     </div>
   </section>
 </template>
