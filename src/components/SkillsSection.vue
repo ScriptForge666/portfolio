@@ -51,17 +51,11 @@ const groups = [
 <template>
   <section id="skills" class="mx-auto max-w-5xl px-4 py-16">
     <div class="mb-8 text-center">
-      <p class="mb-2 text-sm font-medium text-primary">{{ t('skills.eyebrow') }}</p>
       <h2 class="text-3xl font-bold tracking-tight">{{ t('nav.skills') }}</h2>
-      <p class="mx-auto mt-3 max-w-2xl text-muted-foreground">{{ t('skills.description') }}</p>
     </div>
 
     <div class="grid gap-4 md:grid-cols-3">
-      <article
-        v-for="group in groups"
-        :key="group.titleKey"
-        class="rounded-2xl border bg-card p-6"
-      >
+      <article v-for="group in groups" :key="group.titleKey" class="rounded-2xl border bg-card p-6">
         <h3 class="mb-5 font-semibold">{{ t(group.titleKey) }}</h3>
         <ul class="grid gap-3">
           <li
