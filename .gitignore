@@ -40,3 +40,6 @@ __screenshots__/
 
 # wrangler
 .wrangler/*
+
+# dev.vars
+.dev.vars*
